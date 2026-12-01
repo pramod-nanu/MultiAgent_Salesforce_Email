@@ -1,0 +1,18 @@
+# Python virtual environment (large, specific to this Mac)
+.venv/
+
+# Secret keys - NEVER upload
+.env
+
+# Draft emails contain contact details
+drafts.csv
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# macOS folder files
+.DS_Store
+
+# Run logs (Step 7)
+logs/
