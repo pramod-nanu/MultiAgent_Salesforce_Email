@@ -19,28 +19,28 @@ Before every sub-step: what we do, what changes, why, how we check, and who does
 |---|---|---|---|---|
 | 1.1 | Python 3.12 available (via uv) | ADK needs Python 3.10 or newer | `uv run --python 3.12 python --version` | ✅ Done (already installed) |
 | 1.2 | Create the virtual environment `.venv` from Python 3.12 | Keeps this project's packages separate | `.venv/bin/python --version` shows 3.12 | ✅ Done |
-| 1.3 | Start git and create `.gitignore` | Protects secret keys from day 1 | `git status` does not show `.venv` or `.env` | |
-| 1.4 | Install ADK | Agent building blocks and the browser test page | `adk --version` prints a version | |
+| 1.3 | Start git and create `.gitignore` | Protects secret keys from day 1 | `git status` does not show `.venv` or `.env` | ✅ Done |
+| 1.4 | Install ADK | Agent building blocks and the browser test page | `adk --version` prints a version | ✅ Done (ADK 2.15.1) |
 
 ## Step 2: First agent
 **Goal:** one simple agent talks to you in the browser, using the free Gemini key.
 
 | # | What | Why | How we check | Status |
 |---|---|---|---|---|
-| 2.1 | Create a free Gemini key in Google AI Studio, with **no card** | The program needs a key to use the AI; no card means no bill | AI Studio shows "Free tier", no billing | |
-| 2.2 | Look at the free daily limits and choose a model | Pick the model with the most free calls per day | Numbers written down | |
-| 2.3 | Put the key in a hidden `.env` file | Keeps the key out of the code and off GitHub | `git status` does not list `.env` | |
-| 2.4 | Build a "hello" agent and chat with it | Proves Python, ADK and the key work together | It replies in the browser | |
+| 2.1 | Create a free Gemini key in Google AI Studio, with **no card** | The program needs a key to use the AI; no card means no bill | AI Studio shows "Free tier", no billing | ✅ Done (key accepted by Google) |
+| 2.2 | Look at the free daily limits and choose a model | Pick the model with the most free calls per day | Numbers written down | ✅ Done — `gemini-3.5-flash-lite` (15 RPM, 250K TPM, 500 RPD) |
+| 2.3 | Put the key in a hidden `.env` file | Keeps the key out of the code and off GitHub | `git status` does not list `.env` | ✅ Done |
+| 2.4 | Build a "hello" agent and chat with it | Proves Python, ADK and the key work together | It replies in the browser | ✅ Done |
 
 ## Step 3: Salesforce agent
 **Goal:** an agent reads your contacts from Salesforce.
 
 | # | What | Why | How we check | Status |
 |---|---|---|---|---|
-| 3.1 | Free Salesforce Developer account with 5 made-up contacts, each with an industry | Emails are personalised from name, title, company, industry | 5 contacts visible in Salesforce | |
-| 3.2 | Create a login "key card" (Connected App, Client Credentials) | The program logs in by itself; the old password method is blocked on new accounts | A small test login succeeds | |
-| 3.3 | Connect the ready-made Salesforce connector (MCP) for **reading** only | No Salesforce code to write; reading can't damage anything | The agent starts without errors | |
-| 3.4 | Ask the agent "show my contacts" | Proves the answer came from Salesforce, not made up by the AI | Tool call visible; names match Salesforce | |
+| 3.1 | Free Salesforce Developer account with 5 made-up contacts, each with an industry | Emails are personalised from name, title, company, industry | 5 contacts visible in Salesforce | ✅ Done (5 health-sector contacts) |
+| 3.2 | Create a login "key card" (Connected App, Client Credentials) | The program logs in by itself; the old password method is blocked on new accounts | A small test login succeeds | ✅ Done (`scripts/test_sf_login.py` shows 5 contacts) |
+| 3.3 | Connect the ready-made Salesforce connector (MCP) for **reading** only | No Salesforce code to write; reading can't damage anything | The agent starts without errors | ✅ Done (needed Node ≥22.15; upgraded to v26.14.0) |
+| 3.4 | Ask the agent "show my contacts" | Proves the answer came from Salesforce, not made up by the AI | Tool call visible; names match Salesforce | ✅ Done |
 
 ## Step 4: News agents
 **Goal:** short summaries of fresh news articles.

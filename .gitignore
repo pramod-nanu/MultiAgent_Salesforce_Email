@@ -7,6 +7,9 @@
 # Draft emails contain contact details
 drafts.csv
 
+# ADK chat history from `adk web` (contains contact data)
+.adk/
+
 # Python temporary files
 __pycache__/
 *.pyc
