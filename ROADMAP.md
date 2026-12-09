@@ -47,10 +47,10 @@ Before every sub-step: what we do, what changes, why, how we check, and who does
 
 | # | What | Why | How we check | Status |
 |---|---|---|---|---|
-| 4.1 | Pick 2–3 news sites that open without a login | Paywalls block us; fewer sites use fewer free calls | Open in a private browser window | |
-| 4.2 | Python code that downloads a page and keeps only the article text | The AI can't open websites; plain code uses no free calls | Running it alone prints article text | |
-| 4.3 | Agent 1 collects articles; Agent 2 summarises all of them in **one** AI call | One job per agent, while saving free calls | Summaries are short and match the articles | |
-| 4.4 | Save summaries in the shared notepad ("session state") | The email agent reuses them without revisiting sites | The State tab in the test page shows them | |
+| 4.1 | Pick 2–3 news sites that open without a login | Paywalls block us; fewer sites use fewer free calls | Open in a private browser window | ✅ Done — Healthcare Dive, BioPharma Dive, Fierce Healthcare (all have free RSS) |
+| 4.2 | Python code that downloads a page and keeps only the article text | The AI can't open websites; plain code uses no free calls | Running it alone prints article text | ✅ Done (`news/fetch_news.py`: 9 articles, 3 per site) |
+| 4.3 | Agent 1 collects articles; Agent 2 summarises all of them in **one** AI call | One job per agent, while saving free calls | Summaries are short and match the articles | ✅ Done (AI returns only number/tag/summary; code fills exact links) |
+| 4.4 | Save summaries in the shared notepad ("session state") | The email agent reuses them without revisiting sites | The State tab in the test page shows them | ✅ Done (`news_summaries`: 9 items, exact links merged by code) |
 
 ## Step 5: Email agent
 **Goal:** a file of draft emails, one per contact.
