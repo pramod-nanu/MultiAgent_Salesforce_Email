@@ -57,7 +57,7 @@ Before every sub-step: what we do, what changes, why, how we check, and who does
 
 | # | What | Why | How we check | Status |
 |---|---|---|---|---|
-| 5.1 | Email instructions: pick news matching the contact's industry; subject plus body of at most 150 words | The original specification; makes emails personal | Read the emails ourselves | |
+| 5.1 | Email instructions: pick news matching the contact's industry; subject plus body of at most 150 words | The original specification; makes emails personal | Read the emails ourselves | ✅ Done (in `email_agent/agent.py`; sender "Alexander the Great"; code adds link + sign-off) |
 | 5.2 | Save drafts in `drafts.csv` with an empty "approved" column | Free stand-in for the original Google Sheet | One row per contact | |
 | 5.3 | Test with 1 contact, then all 5 (in one AI call) | Mistakes cost fewer free calls | 5 rows, each body ≤150 words | |
 
