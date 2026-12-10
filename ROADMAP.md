@@ -58,8 +58,8 @@ Before every sub-step: what we do, what changes, why, how we check, and who does
 | # | What | Why | How we check | Status |
 |---|---|---|---|---|
 | 5.1 | Email instructions: pick news matching the contact's industry; subject plus body of at most 150 words | The original specification; makes emails personal | Read the emails ourselves | ✅ Done (in `email_agent/agent.py`; sender "Alexander the Great"; code adds link + sign-off) |
-| 5.2 | Save drafts in `drafts.csv` with an empty "approved" column | Free stand-in for the original Google Sheet | One row per contact | |
-| 5.3 | Test with 1 contact, then all 5 (in one AI call) | Mistakes cost fewer free calls | 5 rows, each body ≤150 words | |
+| 5.2 | Save drafts in `drafts.csv` with an empty "approved" column | Free stand-in for the original Google Sheet | One row per contact | ✅ Done (`email_agent/drafts.py`; won't overwrite approvals) |
+| 5.3 | Test with 1 contact, then all 5 (in one AI call) | Mistakes cost fewer free calls | 5 rows, each body ≤150 words | ✅ Done (`scripts/run_drafts.py`: 5 rows, 53–71 words) |
 
 ## Step 6: Approval and tasks
 **Goal:** only the emails you approve become Salesforce tasks.
