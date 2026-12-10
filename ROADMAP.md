@@ -66,9 +66,9 @@ Before every sub-step: what we do, what changes, why, how we check, and who does
 
 | # | What | Why | How we check | Status |
 |---|---|---|---|---|
-| 6.1 | You type yes or no in the "approved" column | A person checks every email first ("human-in-the-loop") | The file saves correctly in VS Code | |
-| 6.2 | Python function that can **only create** a task, used by a task agent | It can't delete anything, because it has no delete code | The task appears on the right contact | |
-| 6.3 | Write the new task's ID back into the CSV row | Running again must not create duplicates | Run twice, still one task per contact | |
+| 6.1 | You type yes or no in the "approved" column | A person checks every email first ("human-in-the-loop") | The file saves correctly in VS Code | ✅ Done (4 yes, 1 no) |
+| 6.2 | Python function that can **only create** a task, used by a task agent | It can't delete anything, because it has no delete code | The task appears on the right contact | ✅ Done (`crm/tasks.py`, `tasks_agent/`; 4 tasks, "no" row skipped) |
+| 6.3 | Write the new task's ID back into the CSV row | Running again must not create duplicates | Run twice, still one task per contact | ✅ Done (`scripts/run_tasks.py` run twice: no duplicates) |
 
 ## Step 7: Join everything
 **Goal:** one command runs the whole chain.
