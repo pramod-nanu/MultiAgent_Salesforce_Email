@@ -84,8 +84,8 @@ Before every sub-step: what we do, what changes, why, how we check, and who does
 
 | # | What | Why | How we check | Status |
 |---|---|---|---|---|
-| 8.1 | README with a diagram and run instructions | Reviewers read this before any code | It reads well on GitHub | |
-| 8.2 | Upload to GitHub with no keys and no client name | Keys must never be public; the idea came from a real client | Search the repo: no key, no client name | |
+| 8.1 | README with a diagram and run instructions | Reviewers read this before any code | It reads well on GitHub | ✅ Done (README with Mermaid diagram, requirements.txt, .env.example) |
+| 8.2 | Upload to GitHub with no keys and no client name | Keys must never be public; the idea came from a real client | Search the repo: no key, no client name | ✅ Done (public repo; full-history scan clean; noreply commit email) |
 | 8.3 | Prepare interview answers | Explain why several agents, what MCP is, how approval works, how to deploy on Google Cloud | Explain each one out loud | |
 
 ---
