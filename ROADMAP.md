@@ -75,7 +75,7 @@ Before every sub-step: what we do, what changes, why, how we check, and who does
 
 | # | What | Why | How we check | Status |
 |---|---|---|---|---|
-| 7.1 | Fixed-order "boss" agent (SequentialAgent) for news → contacts → emails, and a second one for tasks | Makes it multi-agent; the fixed order uses no extra free calls | Agents run in order in the test page | |
+| 7.1 | Fixed-order "boss" agent (SequentialAgent) for news → contacts → emails, and a second one for tasks | Makes it multi-agent; the fixed order uses no extra free calls | Agents run in order in the test page | ✅ Done (`drafts_pipeline` + `tasks_agent` in the browser; finished drafts filed to `archive/`; auto-retry on Google 503) |
 | 7.2 | Run the full chain and fix what breaks | Pieces that work alone often fail when joined | A full run finishes and the drafts file is correct | |
 | 7.3 | (Optional) A daily timer on the Mac, plus a run log | Free replacement for the cloud scheduler | The log gets a new line after each run | |
 

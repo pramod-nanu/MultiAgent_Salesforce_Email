@@ -9,6 +9,7 @@ Check it alone with made-up data (no AI, no Salesforce), from the project root:
 """
 
 import csv
+from datetime import datetime
 from pathlib import Path
 
 SENDER_NAME = "Alexander the Great"
@@ -52,6 +53,33 @@ def build_rows(ai_emails: list[dict], contacts: list[dict],
             "approved": "",
         })
     return rows
+
+
+def clear_desk(path: Path = DRAFTS_PATH) -> str:
+    """Step 7.1: run BEFORE making new drafts (before any AI call).
+
+    - No old drafts file: nothing to do.
+    - Old file has a "yes" row without a task_id: stop, those approvals
+      still need Step 6 (python scripts/run_tasks.py).
+    - Otherwise: move the old file to archive/drafts_<date-time>.csv.
+      Nothing is ever deleted.
+    """
+    if not path.exists():
+        return "No old drafts file."
+    with path.open(newline="", encoding="utf-8") as f:
+        waiting = [r["contact_name"] for r in csv.DictReader(f)
+                   if (r.get("approved") or "").strip().lower() == "yes"
+                   and not (r.get("task_id") or "").strip()]
+    if waiting:
+        raise RuntimeError(
+            f"{path.name} has approved emails without a task yet: "
+            f"{', '.join(waiting)}. Run python scripts/run_tasks.py first.")
+    archive = path.parent / "archive"
+    archive.mkdir(exist_ok=True)
+    stamp = datetime.now().strftime("%Y-%m-%d_%H%M%S")
+    target = archive / f"{path.stem}_{stamp}.csv"
+    path.rename(target)
+    return f"Moved old {path.name} to archive/{target.name}."
 
 
 def write_drafts(rows: list[dict], path: Path = DRAFTS_PATH) -> Path:

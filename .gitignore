@@ -6,6 +6,7 @@
 
 # Draft emails contain contact details
 drafts*.csv
+archive/
 
 # ADK chat history from `adk web` (contains contact data)
 .adk/

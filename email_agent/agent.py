@@ -15,6 +15,8 @@ from google.adk.agents import LlmAgent
 from google.genai import types
 from pydantic import BaseModel, Field
 
+from ai_config import MODEL, RETRY_CONFIG
+
 from .drafts import build_rows, write_drafts
 
 
@@ -48,7 +50,8 @@ def save_drafts(callback_context) -> types.Content:
 
 email_writer = LlmAgent(
     name="email_writer",
-    model="gemini-3.5-flash-lite",
+    model=MODEL,
+    generate_content_config=RETRY_CONFIG,  # auto-retry when Google is busy
     description="Writes one short personal email per contact in one call.",
     include_contents="none",
     instruction=(

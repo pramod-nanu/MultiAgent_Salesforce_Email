@@ -18,6 +18,8 @@ from google.adk.events import Event, EventActions
 from google.genai import types
 from pydantic import BaseModel, Field
 
+from ai_config import MODEL, RETRY_CONFIG
+
 from news.fetch_news import fetch_articles
 
 # Must match the Industry values used on the Salesforce Accounts.
@@ -104,7 +106,8 @@ news_collector = NewsCollector(
 
 news_summariser = LlmAgent(
     name="news_summariser",
-    model="gemini-3.5-flash-lite",
+    model=MODEL,
+    generate_content_config=RETRY_CONFIG,  # auto-retry when Google is busy
     description="Summarises all collected articles in one call.",
     # Don't resend the chat history: the articles below are all it needs.
     include_contents="none",
