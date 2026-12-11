@@ -35,6 +35,8 @@ async def main(limit: int) -> None:
     ):
         if event.content and event.content.parts and event.author != "news_summariser":
             text = event.content.parts[0].text or ""
+            if text.lstrip().startswith("{"):
+                continue  # the AI's raw JSON answer; the next line sums it up
             print(f"[{event.author}] {text[:200]}")
 
 
